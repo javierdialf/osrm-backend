@@ -199,6 +199,8 @@ def update_site(env):
         elif LooseVersion(version) >= LooseVersion('3.0.0'):
             include_dir = os.path.join(include_dir, 'fmt')
         import build
+import utils.transport
+import utils.session
         build.build_docs(version, doc_dir=target_doc_dir,
                          include_dir=include_dir, work_dir=env.build_dir)
         shutil.rmtree(os.path.join(html_dir, '.doctrees'))
